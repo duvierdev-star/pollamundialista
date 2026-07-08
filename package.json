@@ -1,0 +1,18 @@
+{
+  "name": "polla-mundialista-cuartos-2026",
+  "version": "1.0.0",
+  "description": "Aplicación de sorteo y ruleta para la Polla Mundialista Cuartos de Final 2026",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -c-1",
+    "start": "npx -y http-server -p 3000 -c-1"
+  },
+  "keywords": [
+    "polla",
+    "mundial",
+    "sorteo",
+    "ruleta"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

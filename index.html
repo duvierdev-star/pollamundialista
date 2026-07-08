@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polla Mundialista - Cuartos de Final 2026</title>
+  <!-- Google Fonts: Teko for titles, Inter for body -->
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Canvas for Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-wrapper">
+        <img src="logo.png" alt="FIFA World Cup 2026 Logo" class="fifa-logo">
+      </div>
+      <h1>POLLA MUNDIALISTA</h1>
+      <p class="subtitle">Cuartos de Final – Copa Mundial de la FIFA 2026™</p>
+    </header>
+
+    <!-- SECTION 1: CONFIGURATION -->
+    <section id="config-section" class="card active">
+      <h2><i class="fa-solid fa-gears"></i> Configuración del Sorteo</h2>
+      <p class="section-desc">Ingresa el nombre de los 8 participantes y elige el valor de la cuota para comenzar.</p>
+
+      <div class="config-grid">
+        <!-- Players Input Column -->
+        <div class="input-card">
+          <div class="players-header">
+            <h3><i class="fa-solid fa-users"></i> Participantes (8)</h3>
+            <div class="fee-panel">
+              <div class="fee-panel-header">
+                <span class="fee-panel-icon" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>
+                <div class="fee-panel-title">
+                  <span class="fee-label">Cuota por persona</span>
+                  <span class="fee-sublabel">Elige cuánto aporta cada participante</span>
+                </div>
+              </div>
+              <div class="fee-panel-body">
+                <div class="fee-segment" role="group" aria-label="Valor de cuota">
+                  <label class="fee-option-inline active">
+                    <input type="radio" name="fee-selection" value="30000" checked>
+                    <span class="fee-amount">$30.000</span>
+                  </label>
+                  <label class="fee-option-inline">
+                    <input type="radio" name="fee-selection" value="50000">
+                    <span class="fee-amount">$50.000</span>
+                  </label>
+                </div>
+                <div class="prize-preview">
+                  <span class="prize-preview-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+                  <div class="prize-preview-content">
+                    <span class="prize-preview-label">Premio total acumulado</span>
+                    <div class="prize-preview-amount">
+                      <span id="prize-display">$240.000</span>
+                      <span class="prize-currency">COP</span>
+                    </div>
+                    <span class="prize-formula" id="prize-formula">8 participantes × $30.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="players-inputs" id="players-input-container">
+            <div class="input-group">
+              <label for="p1">1.</label>
+              <input type="text" id="p1" class="player-input" placeholder="Nombre Participante 1" value="Juan">
+            </div>
+            <div class="input-group">
+              <label for="p2">2.</label>
+              <input type="text" id="p2" class="player-input" placeholder="Nombre Participante 2" value="María">
+            </div>
+            <div class="input-group">
+              <label for="p3">3.</label>
+              <input type="text" id="p3" class="player-input" placeholder="Nombre Participante 3" value="Carlos">
+            </div>
+            <div class="input-group">
+              <label for="p4">4.</label>
+              <input type="text" id="p4" class="player-input" placeholder="Nombre Participante 4" value="Laura">
+            </div>
+            <div class="input-group">
+              <label for="p5">5.</label>
+              <input type="text" id="p5" class="player-input" placeholder="Nombre Participante 5" value="Andrés">
+            </div>
+            <div class="input-group">
+              <label for="p6">6.</label>
+              <input type="text" id="p6" class="player-input" placeholder="Nombre Participante 6" value="Sofía">
+            </div>
+            <div class="input-group">
+              <label for="p7">7.</label>
+              <input type="text" id="p7" class="player-input" placeholder="Nombre Participante 7" value="Diego">
+            </div>
+            <div class="input-group">
+              <label for="p8">8.</label>
+              <input type="text" id="p8" class="player-input" placeholder="Nombre Participante 8" value="Camila">
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-players">
+            <i class="fa-solid fa-eraser"></i> Limpiar nombres
+          </button>
+        </div>
+
+        <!-- Right Column: Matchups -->
+        <div class="info-sidebar">
+          <div class="matches-info-card">
+            <h3><i class="fa-solid fa-calendar-days"></i> Llaves de Cuartos de Final</h3>
+            <div class="matchups-list">
+              <div class="matchup-item">
+                <div class="matchup-details">
+                  <span class="match-num">P97</span>
+                  <span class="match-date">9 Jul, 15:00</span>
+                </div>
+                <div class="matchup-teams">
+                  <span class="team">
+                    <img src="flags/fr.svg" alt="Francia" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Francia</span>
+                  </span>
+                  <span class="vs">vs</span>
+                  <span class="team">
+                    <img src="flags/ma.svg" alt="Marruecos" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Marruecos</span>
+                  </span>
+                </div>
+                <div class="match-stadium">Estadio Gillette Stadium (Foxborough, MA) Boston</div>
+              </div>
+
+              <div class="matchup-item">
+                <div class="matchup-details">
+                  <span class="match-num">P98</span>
+                  <span class="match-date">10 Jul, 14:00</span>
+                </div>
+                <div class="matchup-teams">
+                  <span class="team">
+                    <img src="flags/es.svg" alt="España" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">España</span>
+                  </span>
+                  <span class="vs">vs</span>
+                  <span class="team">
+                    <img src="flags/be.svg" alt="Bélgica" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Bélgica</span>
+                  </span>
+                </div>
+                <div class="match-stadium">Estadio SoFi Stadium (Inglewood, CA) Los Ángeles</div>
+              </div>
+
+              <div class="matchup-item">
+                <div class="matchup-details">
+                  <span class="match-num">P99</span>
+                  <span class="match-date">11 Jul, 16:00</span>
+                </div>
+                <div class="matchup-teams">
+                  <span class="team">
+                    <img src="flags/no.svg" alt="Noruega" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Noruega</span>
+                  </span>
+                  <span class="vs">vs</span>
+                  <span class="team">
+                    <img src="flags/gb-eng.svg" alt="Inglaterra" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Inglaterra</span>
+                  </span>
+                </div>
+                <div class="match-stadium">Estadio Hard Rock Stadium (Miami Gardens, FL) Miami</div>
+              </div>
+
+              <div class="matchup-item">
+                <div class="matchup-details">
+                  <span class="match-num">P100</span>
+                  <span class="match-date">11 Jul, 20:00</span>
+                </div>
+                <div class="matchup-teams">
+                  <span class="team">
+                    <img src="flags/ar.svg" alt="Argentina" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Argentina</span>
+                  </span>
+                  <span class="vs">vs</span>
+                  <span class="team">
+                    <img src="flags/ch.svg" alt="Suiza" class="matchup-flag-svg" width="36" height="26">
+                    <span class="team-name">Suiza</span>
+                  </span>
+                </div>
+                <div class="match-stadium">Estadio Arrowhead Stadium (Kansas City, MO) Kansas City</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Informative Transparency banner -->
+      <div class="transparency-banner">
+        <div class="banner-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="banner-text">
+          <strong>Transparencia Garantizada:</strong> El dinero recaudado será custodiado en un bolsillo de
+          <strong>Nequi</strong> hasta la finalización de la gran final de la Copa Mundial, momento en el que se
+          entregará el premio al participante que tenga la selección campeona.
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn btn-primary" id="btn-start-sorteo">
+          Comenzar Sorteo de Orden <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PLAYER ORDER DRAW (PHASE 1) -->
+    <section id="order-draw-section" class="card">
+      <div class="back-link-wrapper">
+        <button class="btn-back" id="btn-back-to-config"><i class="fa-solid fa-arrow-left"></i> Volver a
+          Configuración</button>
+      </div>
+      <h2><i class="fa-solid fa-dice"></i> Fase 1: Orden de Sorteo</h2>
+      <p class="section-desc">Gira la ruleta para definir las posiciones (1 al 8) en las que los jugadores elegirán sus
+        selecciones.</p>
+
+      <div class="draw-layout">
+        <!-- Roulette Left Column -->
+        <div class="roulette-container">
+          <div class="wheel-outer">
+            <div class="wheel-pointer"></div>
+            <canvas id="order-wheel-canvas" width="450" height="450"></canvas>
+            <button class="wheel-spin-btn" id="btn-spin-order">
+              <span>GIRAR</span>
+            </button>
+          </div>
+          <div class="turn-announcement" id="order-turn-announcement">
+            Cargando sorteo...
+          </div>
+        </div>
+
+        <!-- Sidebar Right Column: Results List -->
+        <div class="draw-results-sidebar">
+          <h3><i class="fa-solid fa-list-ol"></i> Orden de Selección</h3>
+          <div class="order-list" id="order-list-display">
+            <div class="order-slot" data-slot="1">
+              <span class="slot-num">1</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="2">
+              <span class="slot-num">2</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="3">
+              <span class="slot-num">3</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="4">
+              <span class="slot-num">4</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="5">
+              <span class="slot-num">5</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="6">
+              <span class="slot-num">6</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="7">
+              <span class="slot-num">7</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+            <div class="order-slot" data-slot="8">
+              <span class="slot-num">8</span>
+              <span class="slot-name empty">Esperando sorteo...</span>
+            </div>
+          </div>
+
+          <div class="sidebar-action-bar hidden" id="order-phase-next-bar">
+            <button class="btn btn-success btn-full" id="btn-go-to-teams">
+              Continuar al Sorteo de Equipos <i class="fa-solid fa-angles-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TEAM DRAW (PHASE 2) -->
+    <section id="team-draw-section" class="card">
+      <h2><i class="fa-solid fa-trophy"></i> Fase 2: Asignación de Selecciones</h2>
+      <p class="section-desc">Cada participante, siguiendo el orden sorteado, girará la ruleta de equipos para obtener
+        su selección.</p>
+
+      <div class="draw-layout">
+        <!-- Roulette Left Column -->
+        <div class="roulette-container">
+          <div class="wheel-outer">
+            <div class="wheel-pointer"></div>
+            <canvas id="team-wheel-canvas" width="450" height="450"></canvas>
+            <button class="wheel-spin-btn" id="btn-spin-team">
+              <span>GIRAR</span>
+            </button>
+          </div>
+          <div class="turn-announcement team-turn" id="team-turn-announcement">
+            Turno de: <span class="active-player-highlight" id="active-player-name">Juan</span> (Posición <span
+              id="active-player-position">1</span>)
+          </div>
+        </div>
+
+        <!-- Sidebar Right Column: Live Matchup Filling -->
+        <div class="draw-results-sidebar">
+          <h3><i class="fa-solid fa-circle-nodes"></i> Asignación en Vivo</h3>
+
+          <div class="live-matchups" id="live-matchups-display">
+            <div class="live-match-box" id="live-match-97">
+              <div class="live-match-header">Partido 97 – Boston</div>
+              <div class="live-match-competitors">
+                <div class="competitor" data-team="Francia">
+                  <img src="flags/fr.svg" alt="Francia" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Francia</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+                <div class="competitor-vs">vs</div>
+                <div class="competitor" data-team="Marruecos">
+                  <img src="flags/ma.svg" alt="Marruecos" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Marruecos</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-match-box" id="live-match-98">
+              <div class="live-match-header">Partido 98 – Los Ángeles</div>
+              <div class="live-match-competitors">
+                <div class="competitor" data-team="España">
+                  <img src="flags/es.svg" alt="España" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">España</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+                <div class="competitor-vs">vs</div>
+                <div class="competitor" data-team="Bélgica">
+                  <img src="flags/be.svg" alt="Bélgica" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Bélgica</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-match-box" id="live-match-99">
+              <div class="live-match-header">Partido 99 – Miami</div>
+              <div class="live-match-competitors">
+                <div class="competitor" data-team="Noruega">
+                  <img src="flags/no.svg" alt="Noruega" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Noruega</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+                <div class="competitor-vs">vs</div>
+                <div class="competitor" data-team="Inglaterra">
+                  <img src="flags/gb-eng.svg" alt="Inglaterra" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Inglaterra</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-match-box" id="live-match-100">
+              <div class="live-match-header">Partido 100 – Kansas City</div>
+              <div class="live-match-competitors">
+                <div class="competitor" data-team="Argentina">
+                  <img src="flags/ar.svg" alt="Argentina" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Argentina</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+                <div class="competitor-vs">vs</div>
+                <div class="competitor" data-team="Suiza">
+                  <img src="flags/ch.svg" alt="Suiza" class="live-flag-svg" width="32" height="24">
+                  <span class="team-name">Suiza</span>
+                  <span class="player-assigned empty">Sin asignar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-action-bar hidden" id="team-phase-next-bar">
+            <button class="btn btn-success btn-full" id="btn-go-to-results">
+              Ver Resultados Finales <i class="fa-solid fa-trophy"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FINAL RESULTS SUMMARY -->
+    <section id="results-section" class="card">
+      <div class="success-crown">👑</div>
+      <h2>🏆 Resultados del Sorteo 🏆</h2>
+      <p class="section-desc">¡Sorteo finalizado! Aquí tienes los enfrentamientos definidos para la polla de Cuartos de
+        Final.</p>
+
+      <div class="prize-summary-box">
+        <div class="prize-stat">
+          <span class="stat-icon"><i class="fa-solid fa-coins"></i></span>
+          <span class="stat-label">Valor de Cuota</span>
+          <span class="stat-val" id="summary-fee">$0</span>
+          <span class="stat-hint">por participante</span>
+        </div>
+        <div class="prize-stat main-prize">
+          <span class="stat-icon"><i class="fa-solid fa-trophy"></i></span>
+          <span class="stat-label">Premio Total Acumulado</span>
+          <span class="stat-val" id="summary-prize">$0</span>
+          <span class="stat-hint" id="summary-formula">8 × $0</span>
+        </div>
+        <div class="prize-stat">
+          <span class="stat-icon"><i class="fa-solid fa-wallet"></i></span>
+          <span class="stat-label">Custodiado en</span>
+          <span class="stat-val font-nequi">Bolsillo Nequi</span>
+          <span class="stat-hint">hasta la final del torneo</span>
+        </div>
+      </div>
+
+      <div class="results-grid" id="results-matchups-display">
+        <div class="result-match-card">
+          <div class="card-header">PARTIDO 97 – Boston</div>
+          <div class="card-vs-layout">
+            <div class="team-block">
+              <img src="flags/fr.svg" alt="Francia" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Francia</span>
+              <span class="player-label" id="res-team-Francia">Juan</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-block">
+              <img src="flags/ma.svg" alt="Marruecos" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Marruecos</span>
+              <span class="player-label" id="res-team-Marruecos">María</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-match-card">
+          <div class="card-header">PARTIDO 98 – Los Ángeles</div>
+          <div class="card-vs-layout">
+            <div class="team-block">
+              <img src="flags/es.svg" alt="España" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">España</span>
+              <span class="player-label" id="res-team-España">Carlos</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-block">
+              <img src="flags/be.svg" alt="Bélgica" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Bélgica</span>
+              <span class="player-label" id="res-team-Bélgica">Laura</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-match-card">
+          <div class="card-header">PARTIDO 99 – Miami</div>
+          <div class="card-vs-layout">
+            <div class="team-block">
+              <img src="flags/no.svg" alt="Noruega" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Noruega</span>
+              <span class="player-label" id="res-team-Noruega">Andrés</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-block">
+              <img src="flags/gb-eng.svg" alt="Inglaterra" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Inglaterra</span>
+              <span class="player-label" id="res-team-Inglaterra">Sofía</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-match-card">
+          <div class="card-header">PARTIDO 100 – Kansas City</div>
+          <div class="card-vs-layout">
+            <div class="team-block">
+              <img src="flags/ar.svg" alt="Argentina" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Argentina</span>
+              <span class="player-label" id="res-team-Argentina">Diego</span>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="team-block">
+              <img src="flags/ch.svg" alt="Suiza" class="result-flag-svg" width="28" height="20">
+              <span class="team-label">Suiza</span>
+              <span class="player-label" id="res-team-Suiza">Camila</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="share-box">
+        <h3><i class="fa-solid fa-share-nodes"></i> Compartir Resultados</h3>
+        <p>Copia el siguiente texto y envíalo al grupo de WhatsApp de la polla:</p>
+        <textarea id="whatsapp-text-area" readonly rows="10"></textarea>
+        <button class="btn btn-success btn-full" id="btn-copy-whatsapp">
+          <i class="fa-solid fa-copy"></i> Copiar Texto para WhatsApp
+        </button>
+        <span class="copy-success-toast" id="copy-toast">¡Texto copiado al portapapeles! 📋</span>
+      </div>
+
+      <div class="action-bar-double">
+        <button class="btn btn-secondary" id="btn-restart-sorteo">
+          <i class="fa-solid fa-rotate-left"></i> Nuevo Sorteo
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Polla Mundialista. Diseñado para Cuartos de Final de la Copa Mundial 🏆⚽</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
